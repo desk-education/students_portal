@@ -2,7 +2,7 @@
   "name": "Grade 12 Student Portal",
   "short_name": "Student Portal",
   "description": "Grade 12 Class Scheduler, Study Planner with Pomodoro Focus Timer, Teacher Assignments, and School Bulletin with offline timetable access.",
-  "start_url": "./studentsPortalv1.8.html",
+  "start_url": "./https://desk-education.github.io/students_portal/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
