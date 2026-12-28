@@ -47,7 +47,7 @@ self.addEventListener("fetch", (event) => {
         caches.match(event.request, { ignoreSearch: true }).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === "navigate") {
-            return caches.match("./studentPosrtalv1.8.html");
+            return caches.match("./index.html");
           }
         })
       )
