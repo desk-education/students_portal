@@ -1,6 +1,6 @@
 const CACHE_NAME = "student-portal-v1";
 const FILES_TO_CACHE = [
-  "./studentPosrtalv1.8.html",
+  "./https://desk-education.github.io/students_portal/",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
