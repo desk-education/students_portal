@@ -4,18 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#12345a">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Student Portal">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEXklEQVR42u3dMW5TQRQFUOfLXTpKClpIzy4o6FkAy6DIMrILCtZCaCmyg9RQWQoSISbxjN/cd26FhED6Myc3b/y/7YtX7z/92omEZLMEArQI0CJAiwAtQIsALQK0CNAiQAvQIkCLAC0CtAjQArQI0CJAiwAtArS0yN4SnCaXr7+8+P+4v7u2kC/MhXd9z4cLOtCtAAMOdDxiuIGORQw30NGQwW4OOhEx3A1Bd4LcFXYL0J0hd4O9wWzc0tA2TlsDDTLYRg6YrVtP0DBbv4iRA2QjSExDw2xdY0DDbH1jQMNsnSNmaJDN1TENDbP1jwENs32IAQ2z/YgBDbN9iZ2hRZYGrZ21dAxomKGOAQ0z1DGgYYbaoVCkImjtrKVjQMMMdQxomKE2Q4tUBN2pnb9/fqelJ8Qn+E+EfPjz1c2thRmUsz3gn97OxzRyOuxzvCngLKCTMT9ntEiGPRu1kaPAfPzw3xtHFmvopHYeedBLgj2zpTV0McgOkAs19OrtfM6X3laHPaulNXRxyBob6CjIYBcdOVYZN1a8o7cK7hljh4ZeGLLWPlNDV27nxGcsKsMe3dJtGzr5YaHOjb0HeQe2kWO9caMT5OqjyMixI7qhIX58PVJbew9yb9xpsIeOHLPHDZDXGUdGjR0RDQ2yxo4ADTLYEaBBBnv6DH3q+RnivDl7xBxdvqFB1toRoEEGOwI0yGBHgT4sDtj9ZupTZKu8WJ7vlRKgT/kKB9i5GXEneZnXoR+iNo4YAZcHbc42H8eCBhvkSNBggxwJGmyQI0GD3RdyNOi/bRrcPd4su++2mQfYlx9+xV/z/beLNpAPafctWFc3ty0wH35ou92Uagf659e3rhdom+u6gbaprt+hcGbefPzxz7+v/MrIU7Nx1x9gH6d7BJpKsD15CHQEbJCBjoANcgHQ93fX0d8WOwN2B8gtP8agG2yNDHSpg5rv+ga6bWuDDHQEbJCBjoAN8vgMu/U967udV5yzZZyPzdKKhpZWeeyAW/FZF6DlWZirom7zPYXdHx/d7Z5+uvAlWP/njDDyfLXZTNdvhraprrsr6Gov33VDXe16R3toeSjsgrrjb6S2dwq7z9THHvRWeyZlSkO7a7g26lNhnuHA69DybNQVb+cPfx36YZLfxSI1fktraIkK0AK0w6FU3XcNLRpaS0vV/dbQoqG1tFTd563TxUr+/ho5xMihpaXqvmpo0dBaWqru52YRJGkfN4shSftnhhYztJaWqvu2WRxJ2q/NIknSPm0WS5L2x6FQHAq1tHYGGmqYgYbaPoTO0FBb/2My9YNmThUfWAPy8g2tra1zLGiorW8caKita8wMba4GObKhtbX1iwUNtXWLGjmMIAogGjTYPX+TbTYPZg2trUEGGmyQgYYbYqC7wnZeAHp53BADvTxuiIFeGjjAQC8JHVygRf6Iz+UQoEWAFgFaBGgBWgRoEaBFgBYBWoAWAVoEaBGgRYAWoEWAFgFaBGiRR/Mb+PA3tKElQ8cAAAAASUVORK5CYII=">
   <title>Student Portal | Grade 12 Class Scheduler</title>
 
   <!-- Google Fonts (graceful fallback to system fonts when offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- PWA Manifest & Android Theme -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iPhone / iPad Safari Full-Screen Support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Portal">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
   <style>
 /* ============================================================================
@@ -1435,126 +1440,6 @@ input:focus, select:focus {
   gap: 8px;
 }
 
-/* ASSIGNMENT COUNTDOWN BADGES, SUBMISSION CHECKOFF & NEW BADGES */
-.assignment-card.is-submitted {
-  border-top-color: var(--success);
-  opacity: 0.92;
-}
-.assignment-card.is-submitted .assign-topic {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.assign-countdown {
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  letter-spacing: 0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.countdown-overdue {
-  background: #fee2e2;
-  color: #b91c1c;
-  border-color: #fecaca;
-}
-.countdown-today {
-  background: #ffedd5;
-  color: #c2410c;
-  border-color: #fed7aa;
-}
-.countdown-tomorrow {
-  background: #fef3c7;
-  color: #92400e;
-  border-color: #fde68a;
-}
-.countdown-soon {
-  background: #dbeafe;
-  color: #1e40af;
-  border-color: #bfdbfe;
-}
-.countdown-upcoming {
-  background: #ccfbf1;
-  color: #0f766e;
-  border-color: #99f6e4;
-}
-.countdown-done {
-  background: #d1fae5;
-  color: #047857;
-  border-color: #a7f3d0;
-}
-
-.assign-tracker-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.assign-tracker-bar .completion-box {
-  flex: 1;
-  min-width: 220px;
-  margin-bottom: 0;
-}
-
-.assign-actions-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.btn-done-toggle {
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-strong);
-  background: var(--bg-solid);
-  color: var(--text-main);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-.btn-done-toggle:hover {
-  border-color: var(--success);
-  color: var(--success);
-}
-.btn-done-toggle.is-done {
-  background: #d1fae5;
-  color: #047857;
-  border-color: #6ee7b7;
-}
-
-.new-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: #ffffff;
-  font-size: 0.6rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  vertical-align: middle;
-}
-
-.notif-btn-active {
-  background: #dbeafe !important;
-  color: #1d4ed8 !important;
-  border-color: #93c5fd !important;
-}
-html[data-theme="dark"] .notif-btn-active {
-  background: rgba(37, 99, 235, 0.25) !important;
-  color: #93c5fd !important;
-  border-color: rgba(147, 197, 253, 0.4) !important;
-}
-
 /* DIRECTORY */
 .sub-heading { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; }
 .mt-lg { margin-top: 22px; }
@@ -1726,205 +1611,6 @@ html[data-theme="dark"] .notif-btn-active {
   color: var(--text-soft);
   font-size: 0.78rem;
   font-weight: 600;
-}
-
-/* ============================================================================
- * BUILT-IN STUDY FOCUS TIMER (POMODORO) & PWA INSTALL BUTTON
- * ============================================================================ */
-.pomo-card {
-  margin-bottom: 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 5px solid var(--brand-primary);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.pomo-card.is-break {
-  border-left-color: var(--success);
-}
-.pomo-card.is-running {
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.14);
-}
-
-.pomo-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.pomo-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pomo-badge-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--brand-primary), #2563eb);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.pomo-card.is-break .pomo-badge-icon {
-  background: linear-gradient(135deg, #10b981, #059669);
-}
-.pomo-badge-icon svg { width: 18px; height: 18px; }
-.pomo-title-wrap h3 { font-size: 1rem; }
-.pomo-sub { font-size: 0.74rem; color: var(--text-soft); margin-top: 2px; }
-
-.pomo-mode-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-muted);
-  border: 1px solid var(--border-subtle);
-}
-.pomo-mode-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-.pomo-mode-btn.active {
-  background: var(--brand-primary);
-  color: #ffffff;
-  box-shadow: var(--shadow-sm);
-}
-.pomo-mode-btn.break-mode.active {
-  background: var(--success);
-}
-
-.pomo-body {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 18px;
-}
-
-.pomo-clock-box {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.pomo-time {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: 2.35rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--text-main);
-}
-.pomo-state-pill {
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-muted);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-soft);
-}
-.pomo-card.is-running .pomo-state-pill {
-  background: #dbeafe;
-  color: #1d4ed8;
-  border-color: #93c5fd;
-}
-.pomo-card.is-running.is-break .pomo-state-pill {
-  background: #d1fae5;
-  color: #047857;
-  border-color: #6ee7b7;
-}
-
-.pomo-task-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 200px;
-}
-.pomo-task-wrap label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-soft);
-}
-.pomo-task-select {
-  padding: 9px 12px;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.pomo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.pomo-start-btn {
-  min-width: 112px;
-  padding: 10px 16px;
-  font-size: 0.84rem;
-}
-
-.pomo-footer-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.pomo-footer-row .progress-track {
-  flex: 1;
-}
-.pomo-sessions-tag {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--text-soft);
-  white-space: nowrap;
-}
-
-.pwa-install-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(244, 180, 0, 0.55);
-  background: linear-gradient(135deg, var(--brand-accent), #f59e0b);
-  color: #0f172a;
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-}
-.pwa-install-btn svg { width: 15px; height: 15px; }
-.pwa-install-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
-
-@media (max-width: 860px) {
-  .pomo-body {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .pomo-controls {
-    justify-content: flex-start;
-  }
 }
 
 /* RESPONSIVE */
@@ -2214,22 +1900,10 @@ html[data-theme="dark"] .notif-btn-active {
         </div>
 
         <div class="nav-actions">
-          <!-- PWA Install App Button (shown automatically when installable over HTTPS) -->
-          <button id="pwaInstallBtn" type="button" class="pwa-install-btn ripple hidden" onclick="triggerPWAInstall()" title="Install Student Portal as a full-screen mobile app">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="hide-sm">Install App</span>
-          </button>
-
           <!-- Live Server Sync Pill -->
           <button id="syncStatusBtn" type="button" class="sync-pill ripple" onclick="triggerManualSync()" title="Click to synchronize with Google Sheets">
             <span id="syncDot" class="sync-dot"></span>
             <span id="syncLabel">Connecting...</span>
-          </button>
-
-          <!-- Browser Notifications Bell Toggle -->
-          <button id="notifToggleBtn" type="button" class="icon-btn ripple" onclick="toggleNotifications()" title="Enable class &amp; deadline alerts" aria-label="Toggle Notifications">
-            <svg id="notifIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-            <svg id="notifIconOn" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           </button>
 
           <!-- Theme Switcher -->
@@ -2399,13 +2073,11 @@ html[data-theme="dark"] .notif-btn-active {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           <span>Assignments</span>
           <span id="navAssignBadge" class="tab-count-badge">0</span>
-          <span id="navAssignNewBadge" class="new-badge hidden">NEW</span>
         </button>
         <button type="button" class="nav-tab" data-view="bulletin" onclick="switchView('bulletin')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span>School Bulletin</span>
           <span id="navBulletinBadge" class="tab-count-badge">0</span>
-          <span id="navBulletinNewBadge" class="new-badge hidden">NEW</span>
         </button>
         <button type="button" class="nav-tab" data-view="planner" onclick="switchView('planner')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2529,20 +2201,6 @@ html[data-theme="dark"] .notif-btn-active {
             </div>
           </div>
 
-          <div class="assign-tracker-bar">
-            <div class="filter-pills">
-              <button type="button" class="filter-pill active" id="assignFilterAll" onclick="setAssignStatusFilter('all')">All</button>
-              <button type="button" class="filter-pill" id="assignFilterPending" onclick="setAssignStatusFilter('pending')">Pending</button>
-              <button type="button" class="filter-pill" id="assignFilterDone" onclick="setAssignStatusFilter('done')">Completed</button>
-            </div>
-            <div class="completion-box">
-              <div class="progress-track light">
-                <div id="assignCompletionBar" class="progress-fill emerald" style="width:0%"></div>
-              </div>
-              <span id="assignCompletionText">0 of 0 submitted (0%)</span>
-            </div>
-          </div>
-
           <div id="assignmentsList" class="assignments-grid"></div>
         </div>
       </section>
@@ -2576,52 +2234,6 @@ html[data-theme="dark"] .notif-btn-active {
 
       <!-- VIEW 6: PERSONAL STUDY PLANNER -->
       <section id="view-planner" class="view-panel hidden">
-        <!-- Built-In Study Focus Timer (Pomodoro 25 min Focus / 5 min Break) -->
-        <div id="pomodoroCard" class="pomo-card" aria-label="Study Focus Timer">
-          <div class="pomo-top">
-            <div class="pomo-title-wrap">
-              <div class="pomo-badge-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
-              </div>
-              <div>
-                <h3>Study Focus Timer (Pomodoro)</h3>
-                <div class="pomo-sub">Pick a pending task, focus for 25 minutes, and hear a gentle chime when done.</div>
-              </div>
-            </div>
-            <div class="pomo-mode-pills" role="tablist" aria-label="Timer Mode">
-              <button type="button" id="pomoModeFocus" class="pomo-mode-btn active" onclick="setPomodoroMode('focus')">Focus • 25m</button>
-              <button type="button" id="pomoModeBreak" class="pomo-mode-btn break-mode" onclick="setPomodoroMode('break')">Break • 5m</button>
-            </div>
-          </div>
-
-          <div class="pomo-body">
-            <div class="pomo-clock-box">
-              <span id="pomoDisplay" class="pomo-time">25:00</span>
-              <span id="pomoStateBadge" class="pomo-state-pill">Ready</span>
-            </div>
-
-            <div class="pomo-task-wrap">
-              <label for="pomoTaskSelect">Active Pending Task</label>
-              <select id="pomoTaskSelect" class="pomo-task-select" onchange="handlePomodoroTaskChange(this.value)">
-                <option value="">Free Study Session (No specific task)</option>
-              </select>
-            </div>
-
-            <div class="pomo-controls">
-              <button type="button" id="pomoStartPauseBtn" class="btn-primary pomo-start-btn ripple" onclick="togglePomodoroTimer()">▶ Start</button>
-              <button type="button" class="btn-outline ripple" onclick="resetPomodoroTimer()">Reset</button>
-              <button type="button" class="btn-outline ripple" onclick="playGentleChime()" title="Preview gentle completion chime">🔔 Chime</button>
-            </div>
-          </div>
-
-          <div class="pomo-footer-row">
-            <div class="progress-track light">
-              <div id="pomoProgressBar" class="progress-fill" style="width: 0%;"></div>
-            </div>
-            <span id="pomoSessionsCount" class="pomo-sessions-tag">0 sessions today</span>
-          </div>
-        </div>
-
         <div class="planner-grid">
           <div class="panel-card">
             <div class="panel-head">
@@ -2813,12 +2425,7 @@ html[data-theme="dark"] .notif-btn-active {
     TASKS_PREFIX: "student_portal_tasks_v1_",
     LOCAL_PROFILE_PREFIX: "student_portal_profile_v1_",
     CACHE: "student_portal_gsheet_cache_v2",
-    REVISION: "student_portal_gsheet_rev_v2",
-    ASSIGN_DONE_PREFIX: "student_portal_assign_done_v1_",
-    NOTIF_ENABLED: "student_portal_notif_enabled_v1",
-    NOTIF_SENT: "student_portal_notif_sent_v1",
-    LAST_SEEN_PREFIX: "student_portal_last_seen_v1_",
-    POMO_STATS_PREFIX: "student_portal_pomo_stats_v1_"
+    REVISION: "student_portal_gsheet_rev_v2"
   };
 
   /* ---- Runtime State ---- */
@@ -2841,22 +2448,6 @@ html[data-theme="dark"] .notif-btn-active {
   let studentsAssignments = [];
   let schoolBulletin = [];
   let cachedAccessCode = "";
-  let assignStatusFilter = "all";
-  let notificationsEnabled = localStorage.getItem(STORAGE_KEYS.NOTIF_ENABLED) === "1";
-  let lastNotifCheckTs = 0;
-  let prevSeenAssignmentsTs = 0;
-  let prevSeenBulletinTs = 0;
-
-  /* ---- Pomodoro Focus Timer & PWA State ---- */
-  const POMO_FOCUS_SECONDS = 25 * 60;
-  const POMO_BREAK_SECONDS = 5 * 60;
-  const BASE_DOCUMENT_TITLE = "Student Portal | Grade 12 Class Scheduler";
-  let pomoMode = "focus"; // "focus" | "break"
-  let pomoRemainingSec = POMO_FOCUS_SECONDS;
-  let pomoRunning = false;
-  let pomoIntervalId = null;
-  let pomoSelectedTaskId = "";
-  let deferredInstallPrompt = null;
 
   function isStudentRestricted() {
     return activeUserRole === "student" && !isGuestMode;
@@ -3841,272 +3432,6 @@ html[data-theme="dark"] .notif-btn-active {
     showToast("Switched schedule to " + newSection);
   };
 
-  /* ---- Per-Account Storage Helpers (Assignments Checkoff & Last-Seen) ---- */
-  function getAccountStorageId() {
-    if (currentUser && currentUser.uid) return currentUser.uid;
-    return "guest_" + String(activeSection || "STEM_1").replace(/\s+/g, "_");
-  }
-
-  function loadCompletedAssignments() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.ASSIGN_DONE_PREFIX + getAccountStorageId());
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function saveCompletedAssignments(map) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.ASSIGN_DONE_PREFIX + getAccountStorageId(), JSON.stringify(map || {}));
-    } catch (_) {}
-  }
-
-  function isAssignmentDone(assignId) {
-    const map = loadCompletedAssignments();
-    return Boolean(map[String(assignId)]);
-  }
-
-  window.setAssignStatusFilter = function (status) {
-    assignStatusFilter = status || "all";
-    const map = {
-      all: "assignFilterAll",
-      pending: "assignFilterPending",
-      done: "assignFilterDone"
-    };
-    Object.keys(map).forEach(key => {
-      const el = document.getElementById(map[key]);
-      if (el) el.classList.toggle("active", key === assignStatusFilter);
-    });
-    window.renderAssignments();
-  };
-
-  window.toggleAssignmentSubmitted = function (assignId) {
-    const key = String(assignId);
-    const map = loadCompletedAssignments();
-    if (map[key]) {
-      delete map[key];
-      saveCompletedAssignments(map);
-      showToast("Marked assignment as pending.");
-    } else {
-      map[key] = Date.now();
-      saveCompletedAssignments(map);
-      if (typeof fireConfetti === "function") fireConfetti();
-      showToast("Marked assignment as Submitted / Done!");
-    }
-    window.renderAssignments();
-    renderOverview();
-    updateStats();
-  };
-
-  /* ---- Smart Deadline Countdown Parser ---- */
-  function parseLocalDateOnly(rawDate) {
-    const str = String(rawDate || "").trim();
-    if (!str) return null;
-    const ymd = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (ymd) {
-      return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
-    }
-    const parsed = new Date(str);
-    if (isNaN(parsed.getTime())) return null;
-    return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-  }
-
-  function getDeadlineCountdown(rawDate, isDone) {
-    if (isDone) {
-      return { label: "✓ Submitted", cls: "countdown-done", diffDays: null };
-    }
-    const due = parseLocalDateOnly(rawDate);
-    if (!due) return null;
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diffDays = Math.round((due.getTime() - today.getTime()) / 86400000);
-    if (diffDays < 0) {
-      const abs = Math.abs(diffDays);
-      return {
-        label: abs === 1 ? "Overdue (1 day)" : `Overdue (${abs} days)`,
-        cls: "countdown-overdue",
-        diffDays
-      };
-    }
-    if (diffDays === 0) return { label: "Due Today", cls: "countdown-today", diffDays };
-    if (diffDays === 1) return { label: "Due Tomorrow", cls: "countdown-tomorrow", diffDays };
-    if (diffDays <= 7) return { label: `In ${diffDays} days`, cls: "countdown-soon", diffDays };
-    return { label: `In ${diffDays} days`, cls: "countdown-upcoming", diffDays };
-  }
-
-  /* ---- "NEW" Badge Last-Seen Tracking ---- */
-  function loadLastSeenState() {
-    const fallbackTs = Date.now() - 3 * 86400000;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.LAST_SEEN_PREFIX + getAccountStorageId());
-      if (!raw) {
-        return { assignmentsLastSeen: fallbackTs, bulletinLastSeen: fallbackTs };
-      }
-      const parsed = JSON.parse(raw);
-      return {
-        assignmentsLastSeen: Number(parsed.assignmentsLastSeen) || fallbackTs,
-        bulletinLastSeen: Number(parsed.bulletinLastSeen) || fallbackTs
-      };
-    } catch (_) {
-      return { assignmentsLastSeen: fallbackTs, bulletinLastSeen: fallbackTs };
-    }
-  }
-
-  function saveLastSeenState(state) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.LAST_SEEN_PREFIX + getAccountStorageId(), JSON.stringify(state));
-    } catch (_) {}
-  }
-
-  function getItemPostedTimestamp(item, fallbackField) {
-    if (!item) return 0;
-    const rawPrimary = item.updatedAt || item.createdAt || item.postedAt || "";
-    if (rawPrimary) {
-      const num = Number(rawPrimary);
-      if (!isNaN(num) && num > 1000000000000) return num;
-      const d = new Date(rawPrimary);
-      if (!isNaN(d.getTime())) return d.getTime();
-    }
-    const rawFallback = item[fallbackField] || "";
-    if (rawFallback) {
-      const localD = parseLocalDateOnly(rawFallback);
-      if (localD) return localD.getTime();
-    }
-    return 0;
-  }
-
-  function isFreshAssignment(a, referenceTs) {
-    const ts = getItemPostedTimestamp(a, "assignedDate");
-    const cutoff = referenceTs || loadLastSeenState().assignmentsLastSeen;
-    return ts > cutoff;
-  }
-
-  function isFreshBulletin(ev, referenceTs) {
-    const ts = getItemPostedTimestamp(ev, "eventDate");
-    const cutoff = referenceTs || loadLastSeenState().bulletinLastSeen;
-    return ts > cutoff;
-  }
-
-  /* ---- Browser Notifications API (Classes 5-10 min before & Deadlines <= 24h) ---- */
-  function updateNotifButtonUI() {
-    const btn = document.getElementById("notifToggleBtn");
-    const iconOn = document.getElementById("notifIconOn");
-    const iconOff = document.getElementById("notifIconOff");
-    const active = notificationsEnabled && ("Notification" in window) && Notification.permission === "granted";
-    if (btn) {
-      btn.classList.toggle("notif-btn-active", active);
-      btn.title = active
-        ? "Alerts ON: 5-10 min before class & deadlines within 24h (click to mute)"
-        : "Enable class & deadline browser notifications";
-    }
-    if (iconOn) iconOn.classList.toggle("hidden", !active);
-    if (iconOff) iconOff.classList.toggle("hidden", active);
-  }
-
-  window.toggleNotifications = async function () {
-    if (!("Notification" in window)) {
-      showToast("Browser notifications are not supported on this device/browser.", "warn");
-      return;
-    }
-    if (notificationsEnabled && Notification.permission === "granted") {
-      notificationsEnabled = false;
-      localStorage.setItem(STORAGE_KEYS.NOTIF_ENABLED, "0");
-      updateNotifButtonUI();
-      showToast("Class & deadline notifications muted.");
-      return;
-    }
-    let perm = Notification.permission;
-    if (perm === "default") {
-      try {
-        perm = await Notification.requestPermission();
-      } catch (_) {
-        perm = "denied";
-      }
-    }
-    if (perm === "granted") {
-      notificationsEnabled = true;
-      localStorage.setItem(STORAGE_KEYS.NOTIF_ENABLED, "1");
-      updateNotifButtonUI();
-      showToast("Notifications enabled! You'll be alerted 5-10 min before class and for 24h deadlines.");
-      lastNotifCheckTs = 0;
-      checkAndFireNotifications();
-    } else {
-      notificationsEnabled = false;
-      localStorage.setItem(STORAGE_KEYS.NOTIF_ENABLED, "0");
-      updateNotifButtonUI();
-      showToast("Notification permission was blocked. Allow it in your browser site settings.", "warn");
-    }
-  };
-
-  function sendBrowserNotification(dedupeKey, title, body) {
-    if (!notificationsEnabled || !("Notification" in window) || Notification.permission !== "granted") return;
-    let sentMap = {};
-    try {
-      sentMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTIF_SENT) || "{}") || {};
-    } catch (_) {
-      sentMap = {};
-    }
-    const now = Date.now();
-    Object.keys(sentMap).forEach(k => {
-      if (now - Number(sentMap[k] || 0) > 2 * 86400000) delete sentMap[k];
-    });
-    if (sentMap[dedupeKey]) return;
-
-    try {
-      new Notification(title, { body });
-      sentMap[dedupeKey] = now;
-      localStorage.setItem(STORAGE_KEYS.NOTIF_SENT, JSON.stringify(sentMap));
-    } catch (_) {}
-  }
-
-  function checkAndFireNotifications() {
-    if (!notificationsEnabled || !("Notification" in window) || Notification.permission !== "granted") return;
-    const nowTs = Date.now();
-    if (nowTs - lastNotifCheckTs < 15000) return;
-    lastNotifCheckTs = nowTs;
-
-    const dash = document.getElementById("dashboardShell");
-    if (!dash || dash.classList.contains("hidden")) return;
-
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    const todayCode = DAY_INDEX_MAP[now.getDay()];
-    const curMin = now.getHours() * 60 + now.getMinutes();
-
-    // 1. Upcoming class 5-10 minutes before start
-    if (todayCode) {
-      const todaySlots = getStudentSlots().filter(s => s.day === todayCode);
-      todaySlots.forEach(slot => {
-        const cfg = getSlotConfig(slot.time);
-        if (!cfg) return;
-        const waitMins = cfg.startMin - curMin;
-        if (waitMins >= 5 && waitMins <= 10) {
-          sendBrowserNotification(
-            `class_${todayStr}_${activeSection}_${slot.id}`,
-            `Class in ${waitMins} min: ${slot.subject}`,
-            `${slot.time} • Room: ${slot.room || "TBA"} • Teacher: ${slot.teacher || "TBA"}`
-          );
-        }
-      });
-    }
-
-    // 2. Pending assignments due within 24 hours (Due Today or Due Tomorrow)
-    const doneMap = loadCompletedAssignments();
-    getMySectionAssignments().forEach(a => {
-      if (doneMap[String(a.id)] || !a.deadline) return;
-      const cd = getDeadlineCountdown(a.deadline, false);
-      if (cd && (cd.diffDays === 0 || cd.diffDays === 1)) {
-        sendBrowserNotification(
-          `assign_${todayStr}_${a.id}`,
-          `${cd.label}: ${a.topic || a.subject}`,
-          `${a.subject || "Subject"} • Teacher: ${a.teacher || "TBA"} • Due ${formatSimpleDate(a.deadline)}`
-        );
-      }
-    });
-  }
-
   /* ---- View Tabs ---- */
   window.switchView = function (viewName) {
     document.querySelectorAll(".nav-tab").forEach(btn => {
@@ -4117,22 +3442,6 @@ html[data-theme="dark"] .notif-btn-active {
       panel.classList.toggle("hidden", !active);
       panel.classList.toggle("active", active);
     });
-
-    if (viewName === "assignments") {
-      const seenState = loadLastSeenState();
-      prevSeenAssignmentsTs = seenState.assignmentsLastSeen;
-      seenState.assignmentsLastSeen = Date.now();
-      saveLastSeenState(seenState);
-      window.renderAssignments();
-      updateStats();
-    } else if (viewName === "bulletin") {
-      const seenState = loadLastSeenState();
-      prevSeenBulletinTs = seenState.bulletinLastSeen;
-      seenState.bulletinLastSeen = Date.now();
-      saveLastSeenState(seenState);
-      window.renderBulletin();
-      updateStats();
-    }
   };
 
   /* ---- Clock & Live Class Radar ---- */
@@ -4205,8 +3514,6 @@ html[data-theme="dark"] .notif-btn-active {
       if (barEl) barEl.style.width = todaySlots.length ? "100%" : "0%";
       if (labelEl) labelEl.textContent = todaySlots.length ? "Done" : "Free";
     }
-
-    checkAndFireNotifications();
   }
 
   function updateHeaderAndHero() {
@@ -4245,26 +3552,11 @@ html[data-theme="dark"] .notif-btn-active {
     document.getElementById("statSubjectsCount").textContent = String(uniqueSubjects.size);
     document.getElementById("statOpenTasks").textContent = String(openTasks);
 
-    const myAssignList = getMySectionAssignments();
-    const seenState = loadLastSeenState();
-
     const navAssignBadge = document.getElementById("navAssignBadge");
-    if (navAssignBadge) navAssignBadge.textContent = String(myAssignList.length);
-
-    const navAssignNewBadge = document.getElementById("navAssignNewBadge");
-    if (navAssignNewBadge) {
-      const hasNewAssign = myAssignList.some(a => isFreshAssignment(a, seenState.assignmentsLastSeen));
-      navAssignNewBadge.classList.toggle("hidden", !hasNewAssign);
-    }
+    if (navAssignBadge) navAssignBadge.textContent = String(getMySectionAssignments().length);
 
     const navBulletinBadge = document.getElementById("navBulletinBadge");
     if (navBulletinBadge) navBulletinBadge.textContent = String(schoolBulletin.length);
-
-    const navBulletinNewBadge = document.getElementById("navBulletinNewBadge");
-    if (navBulletinNewBadge) {
-      const hasNewBulletin = schoolBulletin.some(ev => isFreshBulletin(ev, seenState.bulletinLastSeen));
-      navBulletinNewBadge.classList.toggle("hidden", !hasNewBulletin);
-    }
 
     const datalist = document.getElementById("subjectSuggestions");
     if (datalist) {
@@ -4350,21 +3642,15 @@ html[data-theme="dark"] .notif-btn-active {
       if (!myAssigns.length) {
         ovAssignEl.innerHTML = emptyStateSVG("No teacher assignments posted for " + activeSection + " yet.");
       } else {
-        const ovSeenState = loadLastSeenState();
-        ovAssignEl.innerHTML = myAssigns.map(a => {
-          const done = isAssignmentDone(a.id);
-          const cd = getDeadlineCountdown(a.deadline, done);
-          const fresh = isFreshAssignment(a, ovSeenState.assignmentsLastSeen);
-          return `
+        ovAssignEl.innerHTML = myAssigns.map(a => `
           <div class="class-row-card" onclick="switchView('assignments')">
             <div class="crc-left">
-              <div class="crc-title">${escapeHTML(a.topic || a.subject)}${fresh ? ' <span class="new-badge">NEW</span>' : ""}</div>
+              <div class="crc-title">${escapeHTML(a.topic || a.subject)}</div>
               <div class="crc-meta">${escapeHTML(a.subject || "Subject")} • Teacher: ${escapeHTML(a.teacher || "TBA")} • ${escapeHTML(a.week)}</div>
             </div>
-            ${cd ? `<span class="assign-countdown ${cd.cls}">${escapeHTML(cd.label)}</span>` : `<span class="crc-time">${a.deadline ? "Due: " + escapeHTML(a.deadline) : (a.points ? a.points + " pts" : "Open")}</span>`}
+            <span class="crc-time">${a.deadline ? "Due: " + escapeHTML(a.deadline) : (a.points ? a.points + " pts" : "Open")}</span>
           </div>
-        `;
-        }).join("");
+        `).join("");
       }
     }
 
@@ -4375,19 +3661,15 @@ html[data-theme="dark"] .notif-btn-active {
       if (!latestBulletin.length) {
         ovBulletinEl.innerHTML = emptyStateSVG("No school announcements posted yet.");
       } else {
-        const ovBulSeenState = loadLastSeenState();
-        ovBulletinEl.innerHTML = latestBulletin.map(ev => {
-          const fresh = isFreshBulletin(ev, ovBulSeenState.bulletinLastSeen);
-          return `
+        ovBulletinEl.innerHTML = latestBulletin.map(ev => `
           <div class="class-row-card" style="border-left-color: var(--brand-accent);" onclick="switchView('bulletin')">
             <div class="crc-left">
-              <div class="crc-title">${escapeHTML(ev.title)}${fresh ? ' <span class="new-badge">NEW</span>' : ""}</div>
+              <div class="crc-title">${escapeHTML(ev.title)}</div>
               <div class="crc-meta">${escapeHTML(ev.category)}${ev.venue ? " • " + escapeHTML(ev.venue) : ""}</div>
             </div>
-            <span class="crc-time">${escapeHTML(formatSimpleDate(ev.eventDate) || "Notice")}</span>
+            <span class="crc-time">${escapeHTML(ev.eventDate || "Notice")}</span>
           </div>
-        `;
-        }).join("");
+        `).join("");
       }
     }
 
@@ -4414,21 +3696,6 @@ html[data-theme="dark"] .notif-btn-active {
     }
   }
 
-  function formatSimpleDate(rawDate) {
-    const str = String(rawDate || "").trim();
-    if (!str) return "";
-    const ymdMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (ymdMatch) {
-      const d = new Date(Number(ymdMatch[1]), Number(ymdMatch[2]) - 1, Number(ymdMatch[3]));
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    }
-    const parsed = new Date(str);
-    if (!isNaN(parsed.getTime())) {
-      return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    }
-    return str;
-  }
-
   /* ---- Render Subject Teacher Assignments (Students_Assignment) ---- */
   window.renderAssignments = function () {
     const listEl = document.getElementById("assignmentsList");
@@ -4442,21 +3709,8 @@ html[data-theme="dark"] .notif-btn-active {
     const subjFilter = document.getElementById("assignSubjectFilter")?.value || "ALL";
 
     const source = scope === "MY_SECTION" ? getMySectionAssignments() : studentsAssignments;
-    const doneMap = loadCompletedAssignments();
-
-    // Update completion progress bar across current scope
-    const totalCount = source.length;
-    const completedCount = source.filter(a => Boolean(doneMap[String(a.id)])).length;
-    const pct = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
-    const barEl = document.getElementById("assignCompletionBar");
-    const textEl = document.getElementById("assignCompletionText");
-    if (barEl) barEl.style.width = pct + "%";
-    if (textEl) textEl.textContent = `${completedCount} of ${totalCount} submitted (${pct}%)`;
 
     const filtered = source.filter(a => {
-      const done = Boolean(doneMap[String(a.id)]);
-      if (assignStatusFilter === "pending" && done) return false;
-      if (assignStatusFilter === "done" && !done) return false;
       if (weekFilter !== "ALL" && a.week !== weekFilter) return false;
       if (subjFilter !== "ALL" && a.subject !== subjFilter) return false;
       if (!query) return true;
@@ -4467,52 +3721,38 @@ html[data-theme="dark"] .notif-btn-active {
     if (countTag) countTag.textContent = `${filtered.length} assignment${filtered.length === 1 ? "" : "s"}`;
 
     if (!filtered.length) {
-      const emptyMsg = assignStatusFilter === "done"
-        ? "No completed assignments yet. Mark an assignment as Done once submitted."
-        : assignStatusFilter === "pending"
-          ? "All caught up! No pending assignments in this view."
-          : (scope === "MY_SECTION"
-            ? `No assignments found for ${activeSection}.`
-            : "No teacher assignments match your current filter.");
-      listEl.innerHTML = emptyStateSVG(emptyMsg);
+      listEl.innerHTML = emptyStateSVG(
+        scope === "MY_SECTION"
+          ? `No assignments found for ${activeSection}.`
+          : "No teacher assignments match your current filter."
+      );
       return;
     }
 
-    const refSeenTs = prevSeenAssignmentsTs || loadLastSeenState().assignmentsLastSeen;
-
-    listEl.innerHTML = filtered.map(a => {
-      const done = Boolean(doneMap[String(a.id)]);
-      const cd = getDeadlineCountdown(a.deadline, done);
-      const fresh = isFreshAssignment(a, refSeenTs);
-      return `
-      <article class="assignment-card ${done ? "is-submitted" : ""}">
+    listEl.innerHTML = filtered.map(a => `
+      <article class="assignment-card">
         <div class="assign-top">
           <div>
-            <div class="assign-subject">${escapeHTML(a.subject || "General Subject")} • ${escapeHTML(a.section || "All Sections")}${fresh ? ' <span class="new-badge">NEW</span>' : ""}</div>
+            <div class="assign-subject">${escapeHTML(a.subject || "General Subject")} • ${escapeHTML(a.section || "All Sections")}</div>
             <div class="assign-topic">${escapeHTML(a.topic || "Untitled Assignment")}</div>
           </div>
           <span class="assign-pill">${escapeHTML(a.week || "Week 1")}</span>
         </div>
 
         <div class="assign-pills">
-          ${cd ? `<span class="assign-countdown ${cd.cls}">${escapeHTML(cd.label)}</span>` : ""}
           ${a.points ? `<span class="assign-pill points">★ ${escapeHTML(a.points)} pts</span>` : ""}
-          ${a.assignedDate ? `<span class="assign-pill">Assigned: ${escapeHTML(formatSimpleDate(a.assignedDate))}</span>` : ""}
-          ${a.deadline ? `<span class="assign-pill deadline">Deadline: ${escapeHTML(formatSimpleDate(a.deadline))}</span>` : ""}
+          ${a.assignedDate ? `<span class="assign-pill">Assigned: ${escapeHTML(a.assignedDate)}</span>` : ""}
+          ${a.deadline ? `<span class="assign-pill deadline">Deadline: ${escapeHTML(a.deadline)}</span>` : ""}
         </div>
 
         <div class="assign-instructions">${escapeHTML(a.instructions || "No additional instructions provided.")}</div>
 
         <div class="assign-footer">
           <span>Teacher: <strong>${escapeHTML(a.teacher || "TBA")}</strong></span>
-          <div class="assign-actions-row">
-            <button type="button" class="btn-done-toggle ${done ? "is-done" : ""} ripple" onclick="toggleAssignmentSubmitted('${escapeHTML(a.id)}')">${done ? "✓ Submitted" : "Mark as Done"}</button>
-            <button type="button" class="btn-outline ripple" onclick="addTeacherAssignmentToPlanner('${escapeHTML(a.id)}')">+ Add to Planner</button>
-          </div>
+          <button type="button" class="btn-outline ripple" onclick="addTeacherAssignmentToPlanner('${escapeHTML(a.id)}')">+ Add to Planner</button>
         </div>
       </article>
-    `;
-    }).join("");
+    `).join("");
   };
 
   window.addTeacherAssignmentToPlanner = function (assignId) {
@@ -4571,18 +3811,11 @@ html[data-theme="dark"] .notif-btn-active {
       return;
     }
 
-    const refBulSeenTs = prevSeenBulletinTs || loadLastSeenState().bulletinLastSeen;
-
-    listEl.innerHTML = filtered.map(ev => {
-      const fresh = isFreshBulletin(ev, refBulSeenTs);
-      return `
+    listEl.innerHTML = filtered.map(ev => `
       <article class="bulletin-card">
         <div class="bulletin-head">
-          <span>
-            <span class="bulletin-cat">${escapeHTML(ev.category || "School Event")}</span>
-            ${fresh ? '<span class="new-badge" style="margin-left:6px;">NEW</span>' : ""}
-          </span>
-          <span class="bulletin-date">${escapeHTML(formatSimpleDate(ev.eventDate) || "TBA")}</span>
+          <span class="bulletin-cat">${escapeHTML(ev.category || "School Event")}</span>
+          <span class="bulletin-date">${escapeHTML(ev.eventDate || "TBA")}</span>
         </div>
         <div class="bulletin-title">${escapeHTML(ev.title)}</div>
         <div class="bulletin-meta">
@@ -4594,8 +3827,7 @@ html[data-theme="dark"] .notif-btn-active {
           <span>Posted by: <strong>${escapeHTML(ev.postedBy || "Administrator")}</strong></span>
         </div>
       </article>
-    `;
-    }).join("");
+    `).join("");
   };
 
   /* ---- Render Weekly Grid ---- */
@@ -4785,313 +4017,25 @@ html[data-theme="dark"] .notif-btn-active {
     const listEl = document.getElementById("plannerTaskList");
     if (!filtered.length) {
       listEl.innerHTML = emptyStateSVG("No tasks match this filter yet.");
-    } else {
-      listEl.innerHTML = filtered.map(t => `
-        <div class="task-item ${t.done ? "done" : ""}">
-          <div class="task-left">
-            <input type="checkbox" class="task-check" ${t.done ? "checked" : ""} onchange="toggleTaskDone('${escapeHTML(t.id)}')">
-            <div>
-              <div class="task-title">${escapeHTML(t.title)}</div>
-              <div class="task-meta">
-                <span>${escapeHTML(t.subject)}</span>
-                ${t.due ? `<span>Due: ${escapeHTML(t.due)}</span>` : ""}
-                <span class="prio-badge ${escapeHTML(t.priority)}">${escapeHTML(t.priority)}</span>
-              </div>
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(t => `
+      <div class="task-item ${t.done ? "done" : ""}">
+        <div class="task-left">
+          <input type="checkbox" class="task-check" ${t.done ? "checked" : ""} onchange="toggleTaskDone('${escapeHTML(t.id)}')">
+          <div>
+            <div class="task-title">${escapeHTML(t.title)}</div>
+            <div class="task-meta">
+              <span>${escapeHTML(t.subject)}</span>
+              ${t.due ? `<span>Due: ${escapeHTML(t.due)}</span>` : ""}
+              <span class="prio-badge ${escapeHTML(t.priority)}">${escapeHTML(t.priority)}</span>
             </div>
           </div>
-          <button type="button" class="task-del-btn" title="Delete task" onclick="deleteTask('${escapeHTML(t.id)}')">&times;</button>
         </div>
-      `).join("");
-    }
-
-    syncPomodoroTaskDropdown(allTasks);
-    updatePomodoroUI();
-  }
-
-  /* ==========================================================================
-   * BUILT-IN STUDY FOCUS TIMER (POMODORO 25m FOCUS / 5m BREAK)
-   * ========================================================================== */
-  function getTodayDateKey() {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  }
-
-  function getPomodoroSessionsToday() {
-    try {
-      const key = STORAGE_KEYS.POMO_STATS_PREFIX + getAccountStorageId();
-      const raw = JSON.parse(localStorage.getItem(key) || "{}");
-      if (raw && raw.date === getTodayDateKey()) {
-        return Number(raw.count) || 0;
-      }
-      return 0;
-    } catch (_) {
-      return 0;
-    }
-  }
-
-  function incrementPomodoroSessionsToday() {
-    const nextCount = getPomodoroSessionsToday() + 1;
-    try {
-      const key = STORAGE_KEYS.POMO_STATS_PREFIX + getAccountStorageId();
-      localStorage.setItem(key, JSON.stringify({ date: getTodayDateKey(), count: nextCount }));
-    } catch (_) {}
-    return nextCount;
-  }
-
-  function formatMMSS(totalSeconds) {
-    const clamped = Math.max(0, Math.floor(totalSeconds));
-    const mins = Math.floor(clamped / 60);
-    const secs = clamped % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  }
-
-  function syncPomodoroTaskDropdown(tasksList) {
-    const sel = document.getElementById("pomoTaskSelect");
-    if (!sel) return;
-    const pending = (tasksList || loadTasks()).filter(t => !t.done);
-    let html = `<option value="">Free Study Session (No specific task)</option>`;
-    pending.forEach(t => {
-      const label = `${t.title}${t.subject ? " — " + t.subject : ""}`;
-      html += `<option value="${escapeHTML(t.id)}">${escapeHTML(label)}</option>`;
-    });
-    sel.innerHTML = html;
-    if (pomoSelectedTaskId && pending.some(t => t.id === pomoSelectedTaskId)) {
-      sel.value = pomoSelectedTaskId;
-    } else {
-      pomoSelectedTaskId = "";
-      sel.value = "";
-    }
-  }
-
-  window.handlePomodoroTaskChange = function (taskId) {
-    pomoSelectedTaskId = taskId || "";
-  };
-
-  window.playGentleChime = function () {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      if (ctx.state === "suspended") ctx.resume();
-
-      const now = ctx.currentTime;
-      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6 gentle harmonic chime
-      notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
-        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.16 + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 1.1);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + idx * 0.16);
-        osc.stop(now + idx * 0.16 + 1.15);
-      });
-
-      setTimeout(() => {
-        try { ctx.close(); } catch (_) {}
-      }, 2200);
-    } catch (_) {}
-  };
-
-  function updatePomodoroUI() {
-    const card = document.getElementById("pomodoroCard");
-    const displayEl = document.getElementById("pomoDisplay");
-    const stateEl = document.getElementById("pomoStateBadge");
-    const btnEl = document.getElementById("pomoStartPauseBtn");
-    const focusBtn = document.getElementById("pomoModeFocus");
-    const breakBtn = document.getElementById("pomoModeBreak");
-    const barEl = document.getElementById("pomoProgressBar");
-    const countEl = document.getElementById("pomoSessionsCount");
-
-    const totalSec = pomoMode === "focus" ? POMO_FOCUS_SECONDS : POMO_BREAK_SECONDS;
-    const elapsedPct = Math.min(100, Math.max(0, Math.round(((totalSec - pomoRemainingSec) / totalSec) * 100)));
-    const timeText = formatMMSS(pomoRemainingSec);
-
-    if (displayEl) displayEl.textContent = timeText;
-    if (card) {
-      card.classList.toggle("is-break", pomoMode === "break");
-      card.classList.toggle("is-running", pomoRunning);
-    }
-    if (focusBtn) focusBtn.classList.toggle("active", pomoMode === "focus");
-    if (breakBtn) breakBtn.classList.toggle("active", pomoMode === "break");
-
-    if (stateEl) {
-      if (pomoRunning) {
-        stateEl.textContent = pomoMode === "focus" ? "Focusing" : "On Break";
-      } else if (pomoRemainingSec < totalSec && pomoRemainingSec > 0) {
-        stateEl.textContent = "Paused";
-      } else {
-        stateEl.textContent = "Ready";
-      }
-    }
-
-    if (btnEl) {
-      btnEl.textContent = pomoRunning ? "⏸ Pause" : (pomoRemainingSec < totalSec ? "▶ Resume" : "▶ Start");
-    }
-
-    if (barEl) {
-      barEl.style.width = elapsedPct + "%";
-      barEl.classList.toggle("emerald", pomoMode === "break");
-    }
-
-    if (countEl) {
-      const sessions = getPomodoroSessionsToday();
-      countEl.textContent = `${sessions} focus session${sessions === 1 ? "" : "s"} today`;
-    }
-
-    if (pomoRunning) {
-      document.title = `(${timeText}) ${pomoMode === "focus" ? "Focus" : "Break"} • Student Portal`;
-    } else {
-      document.title = BASE_DOCUMENT_TITLE;
-    }
-  }
-
-  function stopPomodoroInterval() {
-    if (pomoIntervalId) {
-      clearInterval(pomoIntervalId);
-      pomoIntervalId = null;
-    }
-    pomoRunning = false;
-  }
-
-  function completePomodoroSession() {
-    stopPomodoroInterval();
-    window.playGentleChime();
-
-    const selectedTask = pomoSelectedTaskId
-      ? loadTasks().find(t => t.id === pomoSelectedTaskId)
-      : null;
-    const taskLabel = selectedTask ? ` (${selectedTask.title})` : "";
-
-    if (pomoMode === "focus") {
-      incrementPomodoroSessionsToday();
-      fireConfetti();
-      showToast(`Focus session finished${taskLabel}! Time for a 5-minute break.`);
-      if (notificationsEnabled && ("Notification" in window) && Notification.permission === "granted") {
-        try {
-          new Notification("Focus Session Complete!", {
-            body: `Great job${taskLabel}! Take a 5-minute break.`
-          });
-        } catch (_) {}
-      }
-      pomoMode = "break";
-      pomoRemainingSec = POMO_BREAK_SECONDS;
-    } else {
-      showToast("5-minute break finished! Ready for your next 25-minute focus session.");
-      if (notificationsEnabled && ("Notification" in window) && Notification.permission === "granted") {
-        try {
-          new Notification("Break Complete!", {
-            body: "Ready to start your next 25-minute focus session?"
-          });
-        } catch (_) {}
-      }
-      pomoMode = "focus";
-      pomoRemainingSec = POMO_FOCUS_SECONDS;
-    }
-
-    updatePomodoroUI();
-  }
-
-  window.setPomodoroMode = function (mode) {
-    const nextMode = mode === "break" ? "break" : "focus";
-    stopPomodoroInterval();
-    pomoMode = nextMode;
-    pomoRemainingSec = nextMode === "focus" ? POMO_FOCUS_SECONDS : POMO_BREAK_SECONDS;
-    updatePomodoroUI();
-  };
-
-  window.togglePomodoroTimer = function () {
-    if (pomoRunning) {
-      stopPomodoroInterval();
-      updatePomodoroUI();
-      return;
-    }
-
-    if (pomoRemainingSec <= 0) {
-      pomoRemainingSec = pomoMode === "focus" ? POMO_FOCUS_SECONDS : POMO_BREAK_SECONDS;
-    }
-
-    pomoRunning = true;
-    updatePomodoroUI();
-
-    pomoIntervalId = setInterval(() => {
-      pomoRemainingSec -= 1;
-      if (pomoRemainingSec <= 0) {
-        pomoRemainingSec = 0;
-        completePomodoroSession();
-      } else {
-        updatePomodoroUI();
-      }
-    }, 1000);
-  };
-
-  window.resetPomodoroTimer = function () {
-    stopPomodoroInterval();
-    pomoRemainingSec = pomoMode === "focus" ? POMO_FOCUS_SECONDS : POMO_BREAK_SECONDS;
-    updatePomodoroUI();
-  };
-
-  /* ==========================================================================
-   * INSTALLABLE MOBILE APP MODE (PWA: MANIFEST + SERVICE WORKER)
-   * ========================================================================== */
-  window.triggerPWAInstall = async function () {
-    if (!deferredInstallPrompt) {
-      showToast("To install on iPhone/iPad: tap Share → Add to Home Screen.", "info");
-      return;
-    }
-    try {
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice && choice.outcome === "accepted") {
-        showToast("Installing Student Portal to your Home Screen!");
-      }
-    } catch (_) {}
-    deferredInstallPrompt = null;
-    const btn = document.getElementById("pwaInstallBtn");
-    if (btn) btn.classList.add("hidden");
-  };
-
-  function initPWA() {
-    window.addEventListener("beforeinstallprompt", ev => {
-      ev.preventDefault();
-      deferredInstallPrompt = ev;
-      const btn = document.getElementById("pwaInstallBtn");
-      if (btn) btn.classList.remove("hidden");
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      const btn = document.getElementById("pwaInstallBtn");
-      if (btn) btn.classList.add("hidden");
-      showToast("Student Portal installed! Launch it anytime from your Home Screen.");
-    });
-
-    window.addEventListener("offline", () => {
-      setSyncPillState("offline", "Offline (Cached)");
-      showToast("You're offline. Viewing your cached timetable.", "warn");
-    });
-
-    window.addEventListener("online", () => {
-      showToast("Back online! Syncing latest timetable...");
-      pullDatasetsFromServer(false);
-    });
-
-    if ("serviceWorker" in navigator) {
-      const isSecureOrigin =
-        window.location.protocol === "https:" ||
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
-      if (isSecureOrigin) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {
-          // Silently ignore if sw.js is not hosted alongside the HTML file
-        });
-      }
-    }
+        <button type="button" class="task-del-btn" title="Delete task" onclick="deleteTask('${escapeHTML(t.id)}')">&times;</button>
+      </div>
+    `).join("");
   }
 
   /* ---- Teachers & Rooms Directory (Aligned by Section & Grade Level) ---- */
@@ -5319,15 +4263,12 @@ html[data-theme="dark"] .notif-btn-active {
 
   /* ---- Bootstrap Application ---- */
   async function init() {
-    initPWA();
     applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "light");
-    updateNotifButtonUI();
     loadLocalCache();
     populateGradeTrackFilter();
     populateSectionDropdowns();
     populateAssignmentFilters();
     populateBulletinFilters();
-    updatePomodoroUI();
 
     wirePasswordToggle("toggleLoginPass", "loginPassword");
     wirePasswordToggle("toggleRegPass", "regPassword");
@@ -5368,6 +4309,19 @@ html[data-theme="dark"] .notif-btn-active {
 
   document.addEventListener("DOMContentLoaded", init);
 })();
-  </script>
+
+
+// Web App Manifest and Service Worker 
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch((err) => console.error("Service Worker error:", err));
+    });
+  }
+</script>
+
+
 </body>
 </html>
