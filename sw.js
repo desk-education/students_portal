@@ -1,90 +1,55 @@
-/* ============================================================================
- * GRADE 12 STUDENT PORTAL — LIGHTWEIGHT SERVICE WORKER (sw.js)
- * ============================================================================
- * Caches the portal shell so students can launch full-screen from their Home
- * Screen and view their cached timetable even when campus Wi-Fi drops.
- * Note: Requires hosting over HTTPS (or localhost for testing).
- * ============================================================================ */
-
-const CACHE_NAME = "student-portal-pwa-v1.8";
-const APP_SHELL_URLS = [
-  "./",
-  "./studentsPortalv1.8.html",
-  "./manifest.json"
+const CACHE_NAME = "student-portal-v1";
+const FILES_TO_CACHE = [
+  "./studentPosrtalv1.8.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
+// Install: download and save core files for offline use
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(APP_SHELL_URLS).catch(() => {
-        // Gracefully ignore missing optional paths during install
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
   );
   self.skipWaiting();
 });
 
+// Activate: clean up older cached versions when CACHE_NAME changes
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
-          .map((oldKey) => caches.delete(oldKey))
+          .map((key) => caches.delete(key))
       )
     )
   );
   self.clients.claim();
 });
 
+// Fetch: try live internet first, fall back to cached copy if offline
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-
-  // Only handle GET requests; let Google Apps Script POST syncs go straight to network
-  if (req.method !== "GET") return;
-
-  const url = new URL(req.url);
-
-  // Skip Google Apps Script live API calls (portal caches datasets in localStorage)
-  if (url.hostname.includes("script.google.com") || url.hostname.includes("googleusercontent.com")) {
+  if (event.request.method !== "GET" || !event.request.url.startsWith("http")) {
     return;
   }
 
-  // Navigation requests (HTML pages): Network-first with offline cache fallback
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    event.respondWith(
-      fetch(req)
-        .then((networkRes) => {
-          if (networkRes && networkRes.ok) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return networkRes;
-        })
-        .catch(() =>
-          caches.match(req).then((cached) => {
-            if (cached) return cached;
-            return caches.match("./studentsPortalv1.8.html") || caches.match("./");
-          })
-        )
-    );
-    return;
-  }
-
-  // Same-origin assets & Google Fonts: Stale-While-Revalidate
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((networkRes) => {
-          if (networkRes && (networkRes.ok || networkRes.type === "opaque")) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+    fetch(event.request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === "navigate") {
+            return caches.match("./https://desk-education.github.io/students_portal/");
           }
-          return networkRes;
         })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+      )
   );
 });
